@@ -1,6 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Script from "next/script";
+import { useEffect, useRef, useState } from "react";
+
+type YouTubePlayer = {
+  mute: () => void;
+  playVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  getCurrentTime: () => number;
+  destroy: () => void;
+};
+
+type YouTubePlayerEvent = {
+  target: YouTubePlayer;
+  data: number;
+};
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement,
+        options: {
+          videoId: string;
+          host?: string;
+          playerVars: Record<string, string | number>;
+          events: {
+            onReady: (event: YouTubePlayerEvent) => void;
+            onStateChange: (event: YouTubePlayerEvent) => void;
+          };
+        },
+      ) => YouTubePlayer;
+      PlayerState: {
+        PLAYING: number;
+        ENDED: number;
+      };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
 
 type Props = {
   youtubeId: string;
@@ -16,33 +54,90 @@ export function HeroVideoBackground({
   endSeconds = 250,
 }: Props) {
   const [canPlay, setCanPlay] = useState(false);
+  const [apiReady, setApiReady] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const playerHostRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<YouTubePlayer | null>(null);
 
   useEffect(() => {
     setCanPlay(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const params = new URLSearchParams({
-    autoplay: "1",
-    mute: "1",
-    controls: "0",
-    loop: "1",
-    playlist: youtubeId,
-    playsinline: "1",
-    rel: "0",
-    modestbranding: "1",
-    iv_load_policy: "3",
-    start: String(startSeconds),
-  });
+  useEffect(() => {
+    if (window.YT?.Player) {
+      setApiReady(true);
+      return;
+    }
 
-  if (endSeconds !== undefined) {
-    params.set("end", String(endSeconds));
-  }
+    window.onYouTubeIframeAPIReady = () => setApiReady(true);
+  }, []);
 
-  const embedSrc = `https://www.youtube-nocookie.com/embed/${youtubeId}?${params.toString()}`;
+  useEffect(() => {
+    if (!canPlay || !apiReady || !playerHostRef.current || !window.YT || playerRef.current) {
+      return;
+    }
+
+    const playSegment = (player: YouTubePlayer) => {
+      player.mute();
+      player.seekTo(startSeconds, true);
+      player.playVideo();
+    };
+
+    playerRef.current = new window.YT.Player(playerHostRef.current, {
+      videoId: youtubeId,
+      host: "https://www.youtube-nocookie.com",
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        end: endSeconds,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        modestbranding: 1,
+        mute: 1,
+        origin: window.location.origin,
+        playlist: youtubeId,
+        playsinline: 1,
+        rel: 0,
+        start: startSeconds,
+      },
+      events: {
+        onReady: (event) => playSegment(event.target),
+        onStateChange: (event) => {
+          if (event.data === window.YT?.PlayerState.PLAYING) {
+            setVideoReady(true);
+          }
+
+          if (event.data === window.YT?.PlayerState.ENDED) {
+            playSegment(event.target);
+          }
+        },
+      },
+    });
+
+    return () => {
+      playerRef.current?.destroy();
+      playerRef.current = null;
+      setVideoReady(false);
+    };
+  }, [apiReady, canPlay, endSeconds, startSeconds, youtubeId]);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
+      <Script
+        src="https://www.youtube.com/iframe_api"
+        strategy="afterInteractive"
+        onReady={() => {
+          if (window.YT?.Player) {
+            setApiReady(true);
+            return;
+          }
+
+          window.onYouTubeIframeAPIReady = () => setApiReady(true);
+        }}
+      />
+
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={poster}
@@ -57,19 +152,18 @@ export function HeroVideoBackground({
       />
 
       {canPlay ? (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <iframe
-            src={embedSrc}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-105 overflow-hidden [&_iframe]:h-full [&_iframe]:w-full"
+          style={{
+            opacity: videoReady ? 1 : 0,
+            transition: "opacity 1.2s ease",
+          }}
+        >
+          <div
+            ref={playerHostRef}
             title="4hike hero video"
             aria-hidden
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 scale-105"
-            style={{
-              opacity: videoReady ? 1 : 0,
-              transition: "opacity 1.2s ease",
-            }}
-            onLoad={() => setVideoReady(true)}
+            className="h-full w-full"
           />
         </div>
       ) : null}
