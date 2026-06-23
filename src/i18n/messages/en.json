@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "4hike - Organized trips and outdoor activities",
+    "description": "Organized trips like the Dolomites and guided activities around Marbella. Join the waiting list."
+  },
+  "nav": {
+    "products": "Products",
+    "dealers": "Dealers",
+    "guides": "Guides",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Organized trips",
+    "title": "Dolomites in a group. Adventure without guesswork.",
+    "subtitle": "We are preparing 4hike experiences for small groups: selected routes, clear logistics and mountain days designed to enjoy without losing time organizing.",
+    "ctaShop": "Join Dolomites list",
+    "ctaDealers": "Activities in Marbella",
+    "reserveEyebrow": "Dolomites 2026",
+    "reserveTitle": "Waiting list open",
+    "reserveBody": "Join the pre-reserve list for the Dolomites trip. We will notify you before official spots and dates open.",
+    "ctaReserve": "Join the waiting list",
+    "scroll": "Scroll to explore"
+  },
+  "marbella": {
+    "eyebrow": "Marbella and surroundings",
+    "title": "Marbella, Ojen, Tolox and the Caminito del Rey",
+    "body": "Hikes, nature days and organized experiences between Sierra Blanca, La Concha and the coast. Plans built for small groups, good pace and real contact with the landscape.",
+    "cta": "Ask about activities",
+    "alt": "Sierra Blanca and La Concha above Marbella"
+  },
+  "video": {
+    "title": "La Concha in Marbella: climbing the most iconic summit on the Costa del Sol",
+    "summary": "Ascent route to La Concha (1215 m) from Ojen. Views of the Mediterranean, Gibraltar and Africa on clear days. One of the best mountain outings near Marbella, organised with a local guide.",
+    "transcript": "La Concha is the most recognisable mountain on the Marbella skyline. From Ojen, the route climbs through tracks and paths among holm oaks and Spanish firs to reach the ridge and summit at 1215 metres. The views span the coast from Estepona to Fuengirola, the Strait of Gibraltar and, on clear days, the peaks of the Moroccan Rif. The descent can be made via the Juanar refuge, through a forest of century-old pine trees. A full day out, manageable for groups with average fitness and basic mountain experience."
+  },
+  "products": {
+    "title": "Catalog",
+    "subtitle": "Gear tested in real mountain conditions.",
+    "buyNow": "Buy now",
+    "findDealer": "Find dealer",
+    "from": "From",
+    "viewAll": "View all products",
+    "featured": "Featured"
+  },
+  "dealers": {
+    "title": "Dealers",
+    "subtitle": "Find 4hike at your trusted outdoor store.",
+    "visit": "Visit website",
+    "map": "Dealer map",
+    "ctaHeadline": "Top-brand gear, hand-picked",
+    "ctaBody": "Our network of selected dealers carries equipment from the best mountain brands — tested in real conditions. Find your local store, feel the gear in person and get advice from people who actually use it.",
+    "ctaButton": "Find a dealer"
+  },
+  "guides": {
+    "title": "Guides",
+    "subtitle": "Field knowledge to organize your adventure better.",
+    "readMore": "Read guide",
+    "minRead": "min read"
+  },
+  "about": {
+    "title": "About 4hike",
+    "lead": "We were born in the mountains with one obsession: nothing should slow you down because of disorganization.",
+    "body": "Every 4hike product is designed and tested on real traverses. We do not sell catalog specs, we sell systems that work when the weather turns and the clock tightens."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Questions about product, distribution or press?",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Message sent. We will reply within 24-48h."
+  },
+  "faq": {
+    "title": "FAQ",
+    "q1": "What kind of mountains is 4hike designed for?",
+    "a1": "4hike is built for 1-5 day traverses in high mountains, from technical hiking to approach alpinism. Modular systems fit packs from 30-65 liters.",
+    "q2": "Can I buy all products online?",
+    "a2": "Some products are available for direct purchase. Others are sold through authorized dealers to ensure professional in-store advice.",
+    "q3": "How is the gear tested?",
+    "a3": "Each season we test in the Pyrenees, Alps and Picos de Europa with real loads, logging temperatures, hiking hours and system friction points."
+  },
+  "footer": {
+    "tagline": "Gear and organization for mountain adventure.",
+    "rights": "All rights reserved."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "4hike - Georganiseerde reizen en outdooractiviteiten",
+    "description": "Georganiseerde reizen zoals de Dolomieten en begeleide activiteiten rond Marbella. Schrijf je in voor de waiting list."
+  },
+  "nav": {
+    "products": "Producten",
+    "dealers": "Dealers",
+    "guides": "Gidsen",
+    "about": "Over ons",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Georganiseerde reizen",
+    "title": "Dolomieten in groep. Avontuur zonder improvisatie.",
+    "subtitle": "We bereiden 4hike-ervaringen voor kleine groepen voor: geselecteerde routes, duidelijke logistiek en bergdagen om van te genieten zonder tijd te verliezen aan planning.",
+    "ctaShop": "Naar Dolomietenlijst",
+    "ctaDealers": "Activiteiten in Marbella",
+    "reserveEyebrow": "Dolomieten 2026",
+    "reserveTitle": "Waiting list open",
+    "reserveBody": "Schrijf je in voor de pre-reservelijst van de Dolomietenreis. We laten je iets weten voordat plaatsen en officiele data openen.",
+    "ctaReserve": "Schrijf je in",
+    "scroll": "Scroll om te verkennen"
+  },
+  "marbella": {
+    "eyebrow": "Marbella en omgeving",
+    "title": "Marbella, Ojen, Tolox en de Caminito del Rey",
+    "body": "Wandelingen, natuurdagen en georganiseerde ervaringen tussen Sierra Blanca, La Concha en de kust. Plannen voor kleine groepen, een goed tempo en echt contact met het landschap.",
+    "cta": "Vraag naar activiteiten",
+    "alt": "Sierra Blanca en La Concha boven Marbella"
+  },
+  "video": {
+    "title": "La Concha in Marbella: beklimming van de meest iconische top aan de Costa del Sol",
+    "summary": "Beklimmingsroute naar La Concha (1215 m) vanuit Ojen. Uitzicht op de Middellandse Zee, Gibraltar en Afrika op heldere dagen. Een van de beste berguitstapjes bij Marbella, georganiseerd met een lokale gids.",
+    "transcript": "La Concha is de meest herkenbare berg aan de horizon van Marbella. Vanuit Ojen loopt de route via paden en sporen tussen steeneiken en Spaanse zilversparren naar de kam en de top op 1215 meter. Het uitzicht strekt zich uit van Estepona tot Fuengirola, de Straat van Gibraltar en, op heldere dagen, de toppen van het Marokkaanse Rifgebergte. De afdaling kan via de Juanar-schuilhut, door een bos van eeuwenoude pijnbomen. Een volledige dagstocht, haalbaar voor groepen met een gemiddelde conditie en basiservaring in de bergen."
+  },
+  "products": {
+    "title": "Catalogus",
+    "subtitle": "Uitrusting getest in echte bergomstandigheden.",
+    "buyNow": "Koop nu",
+    "findDealer": "Vind dealer",
+    "from": "Vanaf",
+    "viewAll": "Bekijk alle producten",
+    "featured": "Uitgelicht"
+  },
+  "dealers": {
+    "title": "Dealers",
+    "subtitle": "Vind 4hike bij je vertrouwde outdoorwinkel.",
+    "visit": "Bezoek website",
+    "map": "Dealerkaart",
+    "ctaHeadline": "Topmerken voor elke berg",
+    "ctaBody": "Ons netwerk van geselecteerde dealers biedt uitrusting van de beste bergmerken — getest in echte omstandigheden. Vind je lokale winkel, voel het materiaal en krijg advies van mensen die het zelf gebruiken.",
+    "ctaButton": "Vind een dealer"
+  },
+  "guides": {
+    "title": "Gidsen",
+    "subtitle": "Praktische kennis om je avontuur beter te organiseren.",
+    "readMore": "Lees gids",
+    "minRead": "min leestijd"
+  },
+  "about": {
+    "title": "Over 4hike",
+    "lead": "We zijn in de bergen geboren met een obsessie: niets mag je vertragen door wanorde.",
+    "body": "Elk 4hike-product wordt ontworpen en getest op echte tochten. We verkopen geen catalogusspecificaties, we verkopen systemen die werken wanneer het weer omslaat en de klok begint te drukken."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Vragen over product, distributie of pers?",
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "send": "Bericht verzenden",
+    "success": "Bericht verzonden. We antwoorden binnen 24-48 uur."
+  },
+  "faq": {
+    "title": "FAQ",
+    "q1": "Voor welk type bergen is 4hike ontworpen?",
+    "a1": "4hike is gebouwd voor tochten van 1-5 dagen in hooggebergte, van technisch wandelen tot alpiene aanlooproutes. De modulaire systemen passen in rugzakken van 30-65 liter.",
+    "q2": "Kan ik alle producten online kopen?",
+    "a2": "Sommige producten zijn direct online te koop. Andere worden verkocht via erkende dealers voor professioneel advies in de winkel.",
+    "q3": "Hoe wordt de uitrusting getest?",
+    "a3": "Elk seizoen testen we in de Pyreneeen, Alpen en Picos de Europa met echte lasten, inclusief temperatuur, loopuren en wrijvingspunten van het systeem."
+  },
+  "footer": {
+    "tagline": "Uitrusting en organisatie voor bergavonturen.",
+    "rights": "Alle rechten voorbehouden."
+  }
+}

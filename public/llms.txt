@@ -1,0 +1,20 @@
+# 4hike
+
+> Equipamiento y organización modular para aventura de montaña. Mochilas, organizadores y sistemas probados en alta montaña.
+
+## Productos
+
+- [Modular Grid 45](https://4hike.com/es/productos/modular-grid-45): Sistema interior universal para mochilas técnicas de 35-50L
+- [Summit Pouch Set](https://4hike.com/es/productos/summit-pouch-set): Tres bolsas modulares impermeables para cima y refugio
+- [Alpine Harness Clip](https://4hike.com/es/productos/alpine-harness-clip): Anclaje rápido para material en arnés de escalada alpina
+
+## Guías
+
+- [Organizar mochila alta montaña](https://4hike.com/es/guias/organizar-mochila-alta-montana): Sistema de tres zonas para travesías de 2-5 días
+- [Equipo mínimo invierno](https://4hike.com/es/guias/equipo-minimo-invierno): Lista verificada para condiciones bajo -10°C
+
+## Páginas
+
+- [Inicio](https://4hike.com/es): Marca y catálogo 4hike
+- [Distribuidores](https://4hike.com/es/dealers): Tiendas autorizadas en España y Europa
+- [Contacto](https://4hike.com/es/contacto): Consultas de producto, distribución y prensa

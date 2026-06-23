@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "4hike - Viajes organizados y actividades outdoor",
+    "description": "Viajes organizados como Dolomitas y actividades guiadas por Marbella y alrededores. Apuntate a la waiting list."
+  },
+  "nav": {
+    "products": "Productos",
+    "dealers": "Distribuidores",
+    "guides": "Guias",
+    "about": "Nosotros",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "eyebrow": "Viajes organizados",
+    "title": "Dolomitas en grupo. Aventura sin improvisar.",
+    "subtitle": "Estamos preparando experiencias 4hike para grupos reducidos: rutas seleccionadas, logistica clara y dias de montana pensados para disfrutar sin perder tiempo organizando.",
+    "ctaShop": "Apuntarme a Dolomitas",
+    "ctaDealers": "Actividades en Marbella",
+    "reserveEyebrow": "Dolomitas 2026",
+    "reserveTitle": "Waiting list abierta",
+    "reserveBody": "Apuntate a la lista de prereserva del viaje a Dolomitas. Te avisaremos antes de abrir plazas y fechas oficiales.",
+    "ctaReserve": "Apuntarme a la waiting list",
+    "scroll": "Desplazate para explorar"
+  },
+  "marbella": {
+    "eyebrow": "Marbella y alrededores",
+    "title": "Marbella, Ojen, Tolox y el Caminito del Rey",
+    "body": "Rutas, jornadas de naturaleza y experiencias organizadas entre Sierra Blanca, La Concha y la costa. Planes pensados para grupos pequenos, buen ritmo y contacto real con el entorno.",
+    "cta": "Consultar actividades",
+    "alt": "Sierra Blanca y La Concha sobre Marbella"
+  },
+  "video": {
+    "title": "La Concha en Marbella: subida a la cumbre mas iconica de la Costa del Sol",
+    "summary": "Ruta de ascenso a La Concha (1215 m) desde Ojen. Vistas al Mediterraneo, Gibraltar y Africa en dias claros. Una de las mejores salidas de montana cerca de Marbella, organizada con guia local.",
+    "transcript": "La Concha es la montana mas reconocible del horizonte de Marbella. Desde Ojen, la ruta sube por pistas y senderos entre encinas y pinsapos hasta alcanzar la cresta y la cumbre a 1215 metros. Las vistas abarcan la costa desde Estepona hasta Fuengirola, el estrecho de Gibraltar y, en dias claros, las cumbres del Rif marroqui. La bajada puede hacerse por el refugio de Juanar, atravesando un bosque de pinos centenarios. Una jornada completa, asequible para grupos con condicion fisica media y experiencia basica en montana."
+  },
+  "products": {
+    "title": "Catalogo",
+    "subtitle": "Equipamiento probado en condiciones reales de montana.",
+    "buyNow": "Comprar ahora",
+    "findDealer": "Ver distribuidor",
+    "from": "Desde",
+    "viewAll": "Ver todos los productos",
+    "featured": "Destacados"
+  },
+  "dealers": {
+    "title": "Distribuidores",
+    "subtitle": "Encuentra 4hike en tu tienda de montana de confianza.",
+    "visit": "Visitar web",
+    "map": "Mapa de distribuidores",
+    "ctaHeadline": "Equipamiento de las mejores marcas",
+    "ctaBody": "Nuestra red de distribuidores seleccionados ofrece equipamiento de marcas top — probado en montana real. Encuentra tu tienda de confianza, toca el material y recibe asesoramiento de personas que saben lo que venden.",
+    "ctaButton": "Ver distribuidores"
+  },
+  "guides": {
+    "title": "Guias",
+    "subtitle": "Conocimiento de campo para organizar mejor tu aventura.",
+    "readMore": "Leer guia",
+    "minRead": "min de lectura"
+  },
+  "about": {
+    "title": "Sobre 4hike",
+    "lead": "Nacimos en la montana con una obsesion: que nada te frene por desorganizacion.",
+    "body": "Cada producto 4hike se disena y prueba en travesias reales. No vendemos especificaciones de catalogo, vendemos sistemas que funcionan cuando el clima gira y el reloj aprieta."
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Preguntas sobre producto, distribucion o prensa?",
+    "name": "Nombre",
+    "email": "Email",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "success": "Mensaje enviado. Te responderemos en 24-48 h."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "q1": "Para que tipo de montana esta pensado 4hike?",
+    "a1": "4hike esta disenado para travesias de 1-5 dias en alta montana, desde senderismo tecnico hasta alpinismo de aproximacion. Los sistemas modulares se adaptan a mochilas de 30-65 litros.",
+    "q2": "Puedo comprar online todos los productos?",
+    "a2": "Algunos productos estan disponibles para compra directa. Otros solo a traves de distribuidores autorizados para garantizar asesoramiento profesional en tienda.",
+    "q3": "Como se prueba el equipamiento?",
+    "a3": "Cada temporada probamos en Pirineos, Alpes y Picos de Europa con cargas reales, registrando temperaturas, horas de marcha y puntos de friccion del sistema."
+  },
+  "footer": {
+    "tagline": "Equipamiento y organizacion para aventura de montana.",
+    "rights": "Todos los derechos reservados."
+  }
+}

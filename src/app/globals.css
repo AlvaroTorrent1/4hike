@@ -1,26 +1,220 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light outdoor palette — TNF/Patagonia inspired */
+  --color-rock: #111111;        /* texto principal */
+  --color-trail: #2d4a2d;       /* verde bosque — acento */
+  --color-summit: #ffffff;      /* blanco puro */
+  --color-stone: #f7f4ef;       /* fondo cálido */
+  --color-fog: #ece9e3;         /* fondo sección alternada */
+  --color-signal: #e8572a;      /* naranja CTA */
+  --color-signal-dark: #c44a1a;
+  --color-ink: #111111;
+  --color-muted: #6b6b6b;
+  --space-section: clamp(5rem, 10vw, 9rem);
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --vh: 1vh;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-rock: var(--color-rock);
+  --color-trail: var(--color-trail);
+  --color-summit: var(--color-summit);
+  --color-stone: var(--color-stone);
+  --color-fog: var(--color-fog);
+  --color-signal: var(--color-signal);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-stone);
+  color: var(--color-ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+/* Scroll-driven reveals — compositor thread, zero JS */
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 60%;
+  }
+
+  .reveal-clip {
+    clip-path: inset(100% 0 0 0);
+    animation: clip-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 70%;
+  }
+
+  .kinetic-heading {
+    animation: kinetic-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0% 35%;
+  }
+}
+
+@keyframes reveal-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clip-reveal {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes kinetic-drift {
+  to {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--color-signal);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: inline-block;
+}
+.btn-secondary:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.btn-signal {
+  background: var(--color-signal);
+  background-size: 200% auto;
+  animation: shimmer 5s linear infinite;
+  background-image: linear-gradient(
+    110deg,
+    var(--color-signal) 0%,
+    #ff7a4d 45%,
+    var(--color-signal) 55%,
+    var(--color-signal-dark) 100%
+  );
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.section-padding {
+  padding-block: var(--space-section);
+}
+
+/* View transitions */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal-on-scroll,
+  .reveal-clip,
+  .kinetic-heading {
+    animation: none !important;
+    animation-timeline: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .btn-signal { animation: none; }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Lite YouTube */
+lite-youtube {
+  display: block;
+  width: 100%;
+}
+.lty-playbtn {
+  border-radius: 50% !important;
+  background: var(--color-signal) !important;
+}
+
