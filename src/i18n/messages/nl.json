@@ -11,6 +11,18 @@
     "contact": "Contact"
   },
   "hero": {
+    "eyebrow": "Activiteiten in Marbella",
+    "title": "La Concha, Sierra Blanca en avontuur dicht bij zee.",
+    "subtitle": "Begeleide tochten om Marbella vanuit de bergen te ontdekken: uitzicht op de Middellandse Zee, duidelijke logistiek en plannen voor kleine groepen.",
+    "ctaShop": "Vraag naar een tocht",
+    "ctaDealers": "Bekijk activiteiten",
+    "reserveEyebrow": "La Concha / Marbella",
+    "reserveTitle": "Begeleide tochten",
+    "reserveBody": "We organiseren de beklimming van La Concha en andere outdooractiviteiten rond Marbella met een lokale gids, een rustig tempo en alles voorbereid voor vertrek.",
+    "ctaReserve": "Check beschikbaarheid",
+    "scroll": "Scroll om te verkennen"
+  },
+  "dolomitesHero": {
     "eyebrow": "Georganiseerde reizen",
     "title": "Dolomieten in groep. Avontuur zonder improvisatie.",
     "subtitle": "We bereiden 4hike-ervaringen voor kleine groepen voor: geselecteerde routes, duidelijke logistiek en bergdagen om van te genieten zonder tijd te verliezen aan planning.",

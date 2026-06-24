@@ -8,6 +8,7 @@ type YouTubePlayer = {
   playVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
+  getIframe: () => HTMLIFrameElement;
   destroy: () => void;
 };
 
@@ -40,6 +41,27 @@ declare global {
   }
 }
 
+let youtubeIframeApiReadyPromise: Promise<void> | null = null;
+
+function waitForYouTubeIframeApi() {
+  if (typeof window === "undefined" || window.YT?.Player) {
+    return Promise.resolve();
+  }
+
+  if (!youtubeIframeApiReadyPromise) {
+    youtubeIframeApiReadyPromise = new Promise((resolve) => {
+      const previousReadyHandler = window.onYouTubeIframeAPIReady;
+
+      window.onYouTubeIframeAPIReady = () => {
+        previousReadyHandler?.();
+        resolve();
+      };
+    });
+  }
+
+  return youtubeIframeApiReadyPromise;
+}
+
 type Props = {
   youtubeId: string;
   poster: string;
@@ -58,18 +80,29 @@ export function HeroVideoBackground({
   const [videoReady, setVideoReady] = useState(false);
   const playerHostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
+  const revealTimeoutRef = useRef<number | null>(null);
+  const playbackRetryRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setCanPlay(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const frame = window.requestAnimationFrame(() => {
+      setCanPlay(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
-    if (window.YT?.Player) {
-      setApiReady(true);
-      return;
-    }
+    let mounted = true;
 
-    window.onYouTubeIframeAPIReady = () => setApiReady(true);
+    waitForYouTubeIframeApi().then(() => {
+      if (mounted) {
+        setApiReady(true);
+      }
+    });
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -77,10 +110,32 @@ export function HeroVideoBackground({
       return;
     }
 
+    const stopPlaybackRetry = () => {
+      if (playbackRetryRef.current) {
+        window.clearInterval(playbackRetryRef.current);
+        playbackRetryRef.current = null;
+      }
+    };
+
     const playSegment = (player: YouTubePlayer) => {
       player.mute();
       player.seekTo(startSeconds, true);
       player.playVideo();
+    };
+
+    const startPlaybackRetry = (player: YouTubePlayer) => {
+      let attempts = 0;
+
+      stopPlaybackRetry();
+      playbackRetryRef.current = window.setInterval(() => {
+        attempts += 1;
+        player.mute();
+        player.playVideo();
+
+        if (attempts >= 10) {
+          stopPlaybackRetry();
+        }
+      }, 650);
     };
 
     playerRef.current = new window.YT.Player(playerHostRef.current, {
@@ -103,10 +158,28 @@ export function HeroVideoBackground({
         start: startSeconds,
       },
       events: {
-        onReady: (event) => playSegment(event.target),
+        onReady: (event) => {
+          const iframe = event.target.getIframe();
+          iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+          iframe.setAttribute("tabindex", "-1");
+
+          playSegment(event.target);
+          startPlaybackRetry(event.target);
+        },
         onStateChange: (event) => {
           if (event.data === window.YT?.PlayerState.PLAYING) {
-            setVideoReady(true);
+            stopPlaybackRetry();
+
+            if (revealTimeoutRef.current) {
+              window.clearTimeout(revealTimeoutRef.current);
+            }
+
+            // YouTube can briefly render its own play overlay even with controls disabled.
+            // Keep the poster visible until playback has settled so UI chrome stays hidden.
+            revealTimeoutRef.current = window.setTimeout(() => {
+              setVideoReady(true);
+              revealTimeoutRef.current = null;
+            }, 900);
           }
 
           if (event.data === window.YT?.PlayerState.ENDED) {
@@ -117,6 +190,13 @@ export function HeroVideoBackground({
     });
 
     return () => {
+      stopPlaybackRetry();
+
+      if (revealTimeoutRef.current) {
+        window.clearTimeout(revealTimeoutRef.current);
+        revealTimeoutRef.current = null;
+      }
+
       playerRef.current?.destroy();
       playerRef.current = null;
       setVideoReady(false);
@@ -128,14 +208,6 @@ export function HeroVideoBackground({
       <Script
         src="https://www.youtube.com/iframe_api"
         strategy="afterInteractive"
-        onReady={() => {
-          if (window.YT?.Player) {
-            setApiReady(true);
-            return;
-          }
-
-          window.onYouTubeIframeAPIReady = () => setApiReady(true);
-        }}
       />
 
       {/* eslint-disable-next-line @next/next/no-img-element */}

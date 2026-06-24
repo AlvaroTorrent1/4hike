@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroParallax } from "@/components/sections/HeroParallax";
 import { VideoHero } from "@/components/sections/VideoHero";
 import { ProductBento } from "@/components/sections/ProductBento";
-import { EditorialImage } from "@/components/sections/EditorialImage";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { getFeaturedProducts } from "@/lib/data/products";
 import { siteConfig, type Locale } from "@/lib/site";
@@ -65,6 +64,7 @@ export default async function HomePage({ params }: Props) {
       ))}
 
       <HeroParallax
+        sectionId="marbella"
         youtubeId={siteConfig.heroYoutubeId}
         poster={`https://i.ytimg.com/vi/${siteConfig.heroYoutubeId}/maxresdefault.jpg`}
         eyebrow={t("hero.eyebrow")}
@@ -77,15 +77,8 @@ export default async function HomePage({ params }: Props) {
         reserveBody={t("hero.reserveBody")}
         ctaReserve={t("hero.ctaReserve")}
         scrollHint={t("hero.scroll")}
-      />
-
-      <EditorialImage
-        image="/Caminito-del-Rey-Malaga-Apartamentos-Mediterraneo-Real-Fuengirola.jpg"
-        alt={t("marbella.alt")}
-        eyebrow={t("marbella.eyebrow")}
-        title={t("marbella.title")}
-        body={t("marbella.body")}
-        cta={t("marbella.cta")}
+        ctaDealersHref="#activities"
+        startSeconds={12}
       />
 
       <section className="bg-fog py-20 md:py-28">
@@ -119,14 +112,34 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <ProductBento
-        products={featured}
-        locale={loc}
-        title={t("products.featured")}
-        buyLabel={t("products.buyNow")}
-        dealerLabel={t("products.findDealer")}
-        fromLabel={t("products.from")}
+      <HeroParallax
+        sectionId="dolomites"
+        youtubeId={siteConfig.dolomitesHeroYoutubeId}
+        poster={`https://i.ytimg.com/vi/${siteConfig.dolomitesHeroYoutubeId}/maxresdefault.jpg`}
+        eyebrow={t("dolomitesHero.eyebrow")}
+        title={t("dolomitesHero.title")}
+        subtitle={t("dolomitesHero.subtitle")}
+        ctaShop={t("dolomitesHero.ctaShop")}
+        ctaDealers={t("dolomitesHero.ctaDealers")}
+        reserveEyebrow={t("dolomitesHero.reserveEyebrow")}
+        reserveTitle={t("dolomitesHero.reserveTitle")}
+        reserveBody={t("dolomitesHero.reserveBody")}
+        ctaReserve={t("dolomitesHero.ctaReserve")}
+        scrollHint={t("dolomitesHero.scroll")}
+        ctaDealersHref="#activities"
+        titleLevel="h2"
       />
+
+      <div id="activities">
+        <ProductBento
+          products={featured}
+          locale={loc}
+          title={t("products.featured")}
+          buyLabel={t("products.buyNow")}
+          dealerLabel={t("products.findDealer")}
+          fromLabel={t("products.from")}
+        />
+      </div>
 
       <VideoHero
         youtubeId={siteConfig.youtubeId}

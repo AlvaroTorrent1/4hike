@@ -11,7 +11,7 @@ export function CustomCursor() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     if (prefersReduced || isTouch) return;
-    setVisible(true);
+    const frame = window.requestAnimationFrame(() => setVisible(true));
 
     const onMove = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
     const onOver = (e: MouseEvent) => {
@@ -22,6 +22,7 @@ export function CustomCursor() {
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseover", onOver);
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
     };

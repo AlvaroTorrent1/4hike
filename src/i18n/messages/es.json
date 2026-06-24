@@ -11,6 +11,18 @@
     "contact": "Contacto"
   },
   "hero": {
+    "eyebrow": "Actividades en Marbella",
+    "title": "La Concha, Sierra Blanca y aventura cerca del mar.",
+    "subtitle": "Salidas guiadas para descubrir Marbella desde la montana: rutas con vistas al Mediterraneo, logistica clara y planes pensados para grupos pequenos.",
+    "ctaShop": "Consultar salida",
+    "ctaDealers": "Ver actividades",
+    "reserveEyebrow": "La Concha / Marbella",
+    "reserveTitle": "Salidas guiadas",
+    "reserveBody": "Organizamos la subida a La Concha y otras actividades outdoor alrededor de Marbella con guia local, ritmo cuidado y todo preparado antes de salir.",
+    "ctaReserve": "Consultar disponibilidad",
+    "scroll": "Desplazate para explorar"
+  },
+  "dolomitesHero": {
     "eyebrow": "Viajes organizados",
     "title": "Dolomitas en grupo. Aventura sin improvisar.",
     "subtitle": "Estamos preparando experiencias 4hike para grupos reducidos: rutas seleccionadas, logistica clara y dias de montana pensados para disfrutar sin perder tiempo organizando.",
